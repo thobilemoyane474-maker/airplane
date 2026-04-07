@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>AIRPORT</title>
+    </head>
+    <body>
+        <style>
+            body{
+            font-family: Arial, sans-serif;
+            background: #ee33d5;  
+            border: #3e8;  
+            }
+
+            #flight-form{
+                width: 50%;
+                margin: 40px auto;
+                padding: 20px;
+                border: 1px solid #cccc;
+                border-radius: 10px;
+                box-shadow: 0 0 10px rgba(red, green, blue, alpha);
+            }
+
+            label{
+                display: block;
+                margin-bottom: 10px;
+
+            }
+            input[type="text"], input[type="datetime-local"]{
+                width: 100%;
+                height: 40px;
+                margin-bottom: 20px;
+                padding: 10px;
+                border: 1px solid #4CAF50;
+
+            }
+            button:hover{
+                background-color: #3e8;
+            }
+            
+            #flight-info{
+                margin-top: 40px;
+            }
+        </style>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <a class="navbar-brand" href="#">Airport system</a>
+            <button class="navbar-toggler"type="button" data-toggle="collapse"data-target="
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="nav-nav mr-auto">
+                <li class="nav-item active">
+                    <a class="nav-link" href="#">Flights</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav nav-link" href="
+                </li>
+                <list class="nav-item">
+                    <a class="nav-link" href="#">Resources</a>
+                    <nav id="mainNav">
+                        <ul>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="Services.html">Services</a></li>
+                            <li><a href="Contact.html">Contact</a></li>
+                            <li><a href="index.html">Home</a></li>
+                        </ul>
+                    </nav>
+                    <div class="header">
+        <h1>&#128746SA Hub Airport</h1>
+                    </div>
+                    <div class="content">
+        <div class="section">
+        <h2>About Us</h2>
+        <p>SA Hub Airport is the largest airport in South Africa and one of the most 
+            busiest Airport in Africa. We offer flight to over 50 destinations across the 
+            the continent and around the world.</p>
+        </div>
+        <div class="section">
+            <h3>Facilities</h3>
+            <ul>
+                <li>Free wi-fi &#128468></li>
+                <li>Currency exchange &#128181</li>
+                <li>ATM &#127963</li>
+            <li>Shops and boutiques &#128717 &#127970</li>
+                <li>Hotel accomodetions &#127968</li>
+                <li>Rent Cars &#128665</li>
+            </ul>
+        </div>
+        <div class="Section">
+        </div>
+        <form id="flight form">
+            <label>Flight Number:</label>
+            <select id="flight number"name="Flight Number">
+                <option value="">Select</option>
+                <option value="SA123">SA123</option>
+                <option value="CPU456">CPU456</option>
+                <option value="JOH324">JOH324</option>
+            </select>
+            <label>Departure City:</label>
+            <input type="Departure city"name="Departure city">
+            <label>Arrival city:</label>
+            <input type="Arrival city"name="Arrival City">
+            <label>Departure Time</label>
+            <input type="datetime-local"id="Departure-time">
+            <button id="Submit-btn">Submit</button>
+        </form>
+        <div id="flight-info"></div>
+
+        <script>
+            const flightForm = document.getElementById('flight-form');
+            const flightInfoDiv = document.getElementsByClassName('flight-info');
+
+            flightForm.addEventListener('submit',(e)=>{e.preventDefault});
+            const flightNumber = document.getElementById('flight-number').value;
+            const departureCity = document.getElementById('departure-City').value;
+            const Arrivalcity = document.getElementById('arrival-city').value
+            const Departuretime = document.getElementById('Departuretime').value;
+
+            fetch('/flight',{
+                method: 'POST',
+                headers: {
+                    'content-type': 'application/json'
+                }
+                body: JSON. stringify ({
+                    flightNumber,
+                    departureCity,
+                    Arrivalcity,
+                    Departuretime,
+                })
+            })
+form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const province = document.getElementById('province').value;
+      const beds = document.getElementById('bedrooms').value;
+      const minPrice = document.getElementById('minPrice').value;
+      const maxPrice = document.getElementById('maxPrice').value;
+      let filtered = properties.filter(p => 
+        (province === '' || p.province===province) && 
+        (beds === '' || p.beds>=parseInt(beds)) &&
+        (minPrice === '' || parseInt(p.price.replace(/\D/g,'')) >= parseInt(minPrice)) &&
+        (maxPrice === '' || parseInt(p.price.replace(/\D/g,'')) <= parseInt(maxPrice))
+      );
+      showProperties(filtered);
+    });
+
+    // show all properties on load
+    showProperties(properties);
+  </script>
+
+</body>
+</html>
